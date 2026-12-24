@@ -1,0 +1,11 @@
+OMOP CDM for Python
+
+The bundled OMOP CDM field and table definitions and SQL scripts are from
+OHDSI/CommonDataModel, distributed under the Apache License, Version 2.0.
+https://github.com/OHDSI/CommonDataModel
+
+CDM 5.3 definitions: v5.3.2
+CDM 5.4 definitions and both versions' DDL: v5.4.3
+CDM 5.5 definitions and DDL: b90ae94430e9a266891890a549ac188137fd7f00
+
+The Python models normalize quoted field identifiers in the upstream CSV files.

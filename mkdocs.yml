@@ -1,0 +1,8 @@
+site_name: OMOP CDM for Python
+theme:
+  name: material
+nav:
+  - Getting started: index.md
+  - Backends: backends.md
+  - Data movement: data.md
+  - Python API: api.md

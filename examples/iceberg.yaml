@@ -1,0 +1,9 @@
+version: "5.4"
+storage:
+  type: iceberg
+  catalog: local
+  namespace: omop
+  catalog_properties:
+    type: sql
+# Set OMOP_DATABASE_URL to the catalog URI and supply a warehouse in catalog_properties
+# or through the catalog's supported environment configuration.

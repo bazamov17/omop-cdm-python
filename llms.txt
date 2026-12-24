@@ -1,0 +1,13 @@
+# OMOP CDM for Python
+
+> Versioned OMOP models, database setup, and batch import/export.
+
+- [Getting started](docs/index.md)
+- [Backends](docs/backends.md)
+- [Data movement](docs/data.md)
+- [Python API](docs/api.md)
+- [Examples](examples/)
+- [Contributor guide](CONTRIBUTING.md)
+
+Run `uv run omop config-schema` for the configuration JSON Schema.
+Run `uv run omop schema --version 5.4 --table person` for field metadata.

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "omop-cdm-python"
+version = "0.1.0"
+description = "Versioned OMOP CDM models and portable data utilities"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+dependencies = ["pydantic>=2.8,<3", "pyarrow>=17", "PyYAML>=6", "SQLAlchemy>=2.0,<3", "sqlparse>=0.5"]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.2"]
+duckdb = ["duckdb-engine>=0.13"]
+bigquery = ["sqlalchemy-bigquery>=1.12"]
+mongodb = ["pymongo>=4.8"]
+iceberg = ["pyiceberg[pyarrow,sql-sqlite]>=0.9"]
+sql-server = ["pyodbc>=5"]
+oracle = ["oracledb>=2"]
+snowflake = ["snowflake-sqlalchemy>=1.6"]
+redshift = ["sqlalchemy-redshift>=0.8"]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.9", "mkdocs-material>=9", "mkdocstrings[python]>=0.27"]
+
+[project.scripts]
+omop = "omop_cdm.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/omop_cdm"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,5 @@
+version: "5.4"
+storage:
+  type: mongodb
+  namespace: omop
+  url_env: OMOP_DATABASE_URL
