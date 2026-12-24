@@ -1,6 +1,8 @@
 # OMOP CDM for Python
 
-OMOP CDM Python is a Python library for working with the Observational Medical Outcomes Partnership (OMOP) Common Data Model. It provides tools for handling standardized healthcare data, simplifying database interactions, data mapping, and observational research workflows in Python.
+A small Python toolkit for working with versioned OHDSI OMOP Common Data Models.
+Create CDM tables, validate records, and move data between databases and files
+using one configuration and a typed Python API.
 
 ## Quick start
 
