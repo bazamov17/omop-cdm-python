@@ -4,10 +4,33 @@ A small Python toolkit for working with versioned OHDSI OMOP Common Data Models.
 Create CDM tables, validate records, and move data between databases and files
 using one configuration and a typed Python API.
 
+## Install as a dependency
+
+Requires Python 3.11 or newer. To add the library directly from GitHub to an existing project with [uv](https://docs.astral.sh/uv/), run
+
+```bash
+uv add "git+https://github.com/bazamov17/omop-cdm-python.git"
+```
+
+With pip, run
+
+```bash
+python -m pip install "git+https://github.com/bazamov17/omop-cdm-python.git"
+```
+
+Git must be installed. For reproducible deployments, append `@<commit-sha>` to the Git URL, replacing the placeholder with a full commit hash.
+
+Optional backend drivers can be installed as extras. For example, to use PostgreSQL from GitHub
+
+```bash
+uv add "omop-cdm-python[postgres] @ git+https://github.com/bazamov17/omop-cdm-python.git"
+```
+
+To use a local checkout as a dependency during development, run `uv add --editable /path/to/omop-cdm-python` from the consuming project.
+
 ## Quick start
 
-Install [uv](https://docs.astral.sh/uv/) and add the package to your project
-once it is published. For now, install this checkout locally.
+To run the examples from this repository, install [uv](https://docs.astral.sh/uv/) and sync the checkout.
 
 ```bash
 uv sync
@@ -51,8 +74,7 @@ with CDM.from_config("examples/sqlite.yaml") as cdm:
 ### Choose a backend
 
 Change `storage.type` and configure the connection environment variable.
-Install the driver for your backend. For example, use `uv sync --extra postgres`
-in this checkout or `uv add "omop-cdm-python[postgres]"` after publication.
+Install the driver for your backend. For example, use `uv sync --extra postgres` in this checkout or the GitHub dependency command above in a consuming project.
 
 | Storage | Integration |
 | --- | --- |
