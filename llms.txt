@@ -6,6 +6,7 @@
 - [Backends](docs/backends.md)
 - [Data movement](docs/data.md)
 - [Python API](docs/api.md)
+- [Automation](docs/automation.md)
 - [Examples](examples/)
 - [Contributor guide](CONTRIBUTING.md)
 

@@ -3,17 +3,22 @@ import argparse
 import json
 import sys
 
-from pydantic import ValidationError
-
 from .cdm import CDM
 from .config import BACKENDS, Config
 from .ddl import render_ddl
+from .errors import OMOPError, error_response
 from .formats import FORMATS
 from .schema import VERSIONS, schema
 
 
+class CLIParser(argparse.ArgumentParser):
+    def error(self, message):
+        # argparse messages can include user-supplied values.
+        raise OMOPError("usage_error", "Invalid command arguments. Run omop --help for usage.")
+
+
 def parser() -> argparse.ArgumentParser:
-    root = argparse.ArgumentParser(prog="omop")
+    root = CLIParser(prog="omop")
     root.add_argument("--output", choices=("text", "json"), default="text")
     commands = root.add_subparsers(dest="command", required=True)
     commands.add_parser("backends")
@@ -76,20 +81,11 @@ def main():
         i = argv.index("--output")
         if i + 1 < len(argv):
             argv = argv[i:i+2] + argv[:i] + argv[i+2:]
-    args = parser().parse_args(argv)
     try:
+        args = parser().parse_args(argv)
         result = run(args)
-    except ValidationError as exc:
-        # Avoid printing input values, which may contain patient information.
-        result = {"status": "error", "errors": [
-            {"field": list(e["loc"]), "type": e["type"]} for e in exc.errors()
-        ]}
-        print(json.dumps(result), file=sys.stderr)
-        raise SystemExit(1) from None
     except Exception as exc:
-        # Driver exceptions can contain connection strings and row values.
-        message = str(exc) if type(exc) is ValueError else f"Operation failed ({type(exc).__name__})"
-        print(json.dumps({"status": "error", "message": message}), file=sys.stderr)
+        print(json.dumps(error_response(exc)), file=sys.stderr)
         raise SystemExit(1) from None
     if args.command == "ddl" and args.output == "text":
         print(result["sql"])

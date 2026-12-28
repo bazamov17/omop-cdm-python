@@ -99,7 +99,7 @@ uv run omop ddl --version 5.4 --dialect postgresql --namespace omop
 ```
 
 For documentation, see [getting started](docs/index.md), [backends](docs/backends.md)
-and [data movement](docs/data.md). Run `uv run mkdocs serve` for the local site.
+and [data movement](docs/data.md), plus [automation](docs/automation.md) for JSON errors and setup plans. Run `uv run mkdocs serve` for the local site.
 Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Provenance

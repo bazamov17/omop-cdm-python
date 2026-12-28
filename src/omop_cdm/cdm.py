@@ -5,7 +5,8 @@ from .backends import backend_for
 from .config import Config, StorageConfig
 from .formats import portable_batches, read_file, write_file
 from .model import get_model
-from .schema import schema, table_fields
+from .planning import setup_plan
+from .schema import table_fields
 from .validation import validate_record
 
 
@@ -32,7 +33,7 @@ class CDM:
     def setup(self, dry_run: bool = False, *, with_constraints: bool = False,
               with_indices: bool = False) -> dict:
         if dry_run:
-            return {"status": "planned", "tables": len(schema(self.config.version))}
+            return setup_plan(self.config, with_constraints=with_constraints, with_indices=with_indices)
         if self.config.storage.type in ("mongodb", "iceberg"):
             if with_constraints or with_indices:
                 raise ValueError("SQL constraint and index options do not apply to this backend")

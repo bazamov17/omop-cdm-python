@@ -5,6 +5,8 @@ from dataclasses import dataclass
 from functools import lru_cache
 from importlib.resources import files
 
+from .errors import OMOPError
+
 
 def _available_versions() -> tuple[str, ...]:
     names = {path.name for path in files("omop_cdm").joinpath("specs").iterdir()}
@@ -68,4 +70,4 @@ def table_fields(version: str, table: str) -> tuple[Field, ...]:
     try:
         return schema(version)[table.lower()]
     except KeyError:
-        raise ValueError(f"Unknown CDM table {table!r} for version {version}") from None
+        raise OMOPError("unknown_table", "Unknown CDM table for the selected version.") from None

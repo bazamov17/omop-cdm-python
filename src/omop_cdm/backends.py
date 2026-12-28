@@ -8,13 +8,14 @@ import pyarrow as pa
 from .arrow import arrow_schema
 from .config import StorageConfig
 from .ddl import render_ddl
+from .errors import OMOPError
 from .schema import schema, table_fields
 
 
 def connection_value(config: StorageConfig) -> str:
     value = os.environ.get(config.url_env)
     if not value:
-        raise ValueError(f"Set the {config.url_env} environment variable for this backend")
+        raise OMOPError("missing_connection", "Set the configured connection environment variable for this backend.")
     return value
 
 
