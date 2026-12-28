@@ -5,4 +5,7 @@ nav:
   - Getting started: index.md
   - Backends: backends.md
   - Data movement: data.md
+  - Automation: automation.md
+  - Resumable imports: resumable-imports.md
+  - Publishing: publishing.md
   - Python API: api.md

@@ -4,6 +4,20 @@ Use `--output json` to obtain compact JSON on standard output. Errors are JSON
 on standard error and exit with a nonzero status. Successful commands exit
 with zero. Help output remains plain text.
 
+Discover supported operations with `omop capabilities --output json`.
+The response includes a capabilities version, CDM versions, formats and
+resumable import backends.
+
+Preview an import without connecting to storage
+
+```bash
+omop import --config omop.yaml --table person --format jsonl --path person.jsonl --dry-run --output json
+```
+
+This reads and validates the file, returning record and batch counts.
+It does not check references or database connectivity. Use `--resume-id`
+when executing an import, as described in [data movement](data.md).
+
 ## Setup plans
 
 ```bash

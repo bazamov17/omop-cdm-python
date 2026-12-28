@@ -3,6 +3,7 @@ import argparse
 import json
 import sys
 
+from .capabilities import capabilities
 from .cdm import CDM
 from .config import BACKENDS, Config
 from .ddl import render_ddl
@@ -22,6 +23,7 @@ def parser() -> argparse.ArgumentParser:
     root.add_argument("--output", choices=("text", "json"), default="text")
     commands = root.add_subparsers(dest="command", required=True)
     commands.add_parser("backends")
+    commands.add_parser("capabilities")
     s = commands.add_parser("schema")
     s.add_argument("--version", choices=VERSIONS, default="5.4")
     s.add_argument("--table")
@@ -41,6 +43,11 @@ def parser() -> argparse.ArgumentParser:
         else:
             p.add_argument("--table", required=True)
             p.add_argument("--batch-size", type=int, default=10000)
+        if name == "validate":
+            p.add_argument("--references", action="store_true")
+        if name == "import":
+            p.add_argument("--dry-run", action="store_true")
+            p.add_argument("--resume-id")
         if name in ("import", "export"):
             p.add_argument("--format", choices=FORMATS, required=True)
             p.add_argument("--path", required=True)
@@ -48,6 +55,8 @@ def parser() -> argparse.ArgumentParser:
 
 
 def run(args):
+    if args.command == "capabilities":
+        return capabilities()
     if args.command == "backends":
         return {"backends": [
             {"name": name, "local_roundtrip_tested": name in ("sqlite", "duckdb", "iceberg")}
@@ -68,9 +77,17 @@ def run(args):
             return cdm.setup(args.dry_run, with_constraints=args.with_constraints,
                              with_indices=args.with_indices)
         if args.command == "validate":
-            return cdm.validate(args.table, batch_size=args.batch_size)
+            result = cdm.validate(args.table, batch_size=args.batch_size, references=args.references)
+            if result["status"] == "invalid":
+                raise OMOPError("missing_references", "One or more references are missing.", result)
+            return result
         if args.command == "import":
-            return cdm.import_data(args.table, args.path, args.format, args.batch_size)
+            if args.dry_run:
+                if args.resume_id is not None:
+                    raise OMOPError("invalid_argument", "Use --resume-id when executing an import.")
+                return cdm.plan_import(args.table, args.path, args.format, args.batch_size)
+            return cdm.import_data(args.table, args.path, args.format, args.batch_size,
+                                   resume_id=args.resume_id)
         return cdm.export(args.table, args.format, args.path, args.batch_size)
 
 

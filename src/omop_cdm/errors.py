@@ -8,15 +8,19 @@ from pydantic import ValidationError
 class OMOPError(ValueError):
     """An error with a stable code and a message safe to expose to callers."""
 
-    def __init__(self, code: str, message: str):
+    def __init__(self, code: str, message: str, details: dict | None = None):
         super().__init__(message)
         self.code = code
+        self.details = details
 
 
 def error_response(exc: Exception) -> dict:
     """Build an error without exposing input values or driver exception text."""
     if isinstance(exc, OMOPError):
-        return {"status": "error", "code": exc.code, "message": str(exc)}
+        result = {"status": "error", "code": exc.code, "message": str(exc)}
+        if exc.details is not None:
+            result["details"] = exc.details
+        return result
     if isinstance(exc, ValidationError):
         errors = []
         for error in exc.errors(include_input=False, include_context=False, include_url=False):

@@ -5,8 +5,12 @@
 - [Getting started](docs/index.md)
 - [Backends](docs/backends.md)
 - [Data movement](docs/data.md)
+- [Automation](docs/automation.md)
+- [Resumable imports](docs/resumable-imports.md)
+- [Publishing](docs/publishing.md)
 - [Python API](docs/api.md)
 - [Automation](docs/automation.md)
+- [Resumable imports](docs/resumable-imports.md)
 - [Examples](examples/)
 - [Contributor guide](CONTRIBUTING.md)
 

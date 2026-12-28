@@ -11,6 +11,10 @@ requires-python = ">=3.11"
 license = "Apache-2.0"
 dependencies = ["pydantic>=2.8,<3", "pyarrow>=17", "PyYAML>=6", "SQLAlchemy>=2.0,<3", "sqlparse>=0.5"]
 
+[project.urls]
+Repository = "https://github.com/bazamov17/omop-cdm-python"
+Issues = "https://github.com/bazamov17/omop-cdm-python/issues"
+
 [project.optional-dependencies]
 postgres = ["psycopg[binary]>=3.2"]
 duckdb = ["duckdb-engine>=0.13"]
@@ -40,3 +44,4 @@ select = ["E4", "E7", "E9", "F", "I"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["integration: exercises a storage backend or service"]

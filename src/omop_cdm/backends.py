@@ -92,6 +92,18 @@ class SQLBackend:
             for batch in result.mappings().partitions(batch_size):
                 yield [dict(row) for row in batch]
 
+    def existing_values(self, table: str, field: str, values: set) -> set:
+        from sqlalchemy import select
+        column = self._table(table).c[field]
+        found = set()
+        items = list(values)
+        with self.engine.connect() as conn:
+            for offset in range(0, len(items), 500):
+                found.update(conn.execute(select(column).where(
+                    column.in_(items[offset:offset + 500])
+                )).scalars())
+        return found
+
     def write(self, table: str, rows: list[dict]) -> None:
         with self.engine.begin() as conn:
             conn.execute(self._table(table).insert(), rows)
@@ -142,6 +154,15 @@ class MongoBackend:
                 batch = []
         if batch:
             yield batch
+
+    def existing_values(self, table: str, field: str, values: set) -> set:
+        table_fields(self.version, table)
+        found = set()
+        items = list(values)
+        for offset in range(0, len(items), 500):
+            query = {field: {"$in": items[offset:offset + 500]}}
+            found.update(row[field] for row in self.db[table].find(query, {field: 1, "_id": 0}))
+        return found
 
     def write(self, table: str, rows: list[dict]) -> None:
         table_fields(self.version, table)

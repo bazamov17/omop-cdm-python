@@ -44,6 +44,13 @@ Iceberg does not enforce relational keys. Validate references separately.
 
 ## Verification
 
-The automated suite exercises SQLite and local Iceberg. Other engines require
-their own services and credentials for integration testing. Bundled OHDSI DDL
-does not guarantee that every driver can execute every operation.
+CI exercises SQLite, DuckDB and local Iceberg, plus PostgreSQL and MongoDB
+services. Other engines require their own services and credentials for
+integration testing. Bundled OHDSI DDL does not guarantee that every driver can
+execute every operation.
+
+Run service integration checks locally with `OMOP_TEST_POSTGRES_URL` and
+`OMOP_TEST_MONGO_URL` set to disposable test services. Install the `postgres`
+and `mongodb` extras, then run `uv run pytest -m integration`. Tests create
+and remove uniquely named schemas or databases. Without service URLs, the
+corresponding service checks are skipped.

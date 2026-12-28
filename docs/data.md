@@ -1,7 +1,8 @@
 # Data movement
 
-Use `import_data` to append validated records in batches. Imports can partially
-complete if a later batch fails. Check the target before retrying.
+Use `import_data` to append validated records in batches. For SQLite and PostgreSQL, see
+[resumable imports](resumable-imports.md). Imports can partially complete if a
+later batch fails. Check the target before retrying.
 
 ```python
 from omop_cdm import CDM
@@ -19,5 +20,15 @@ Use `source.transfer("person", destination)` to copy between configured CDMs
 with matching versions. Create the destination first.
 
 Validation checks field types, required values, lengths and unexpected fields.
-It does not yet check cross-table references, vocabulary semantics or clinical
-data quality. Use OHDSI tools such as Data Quality Dashboard for broader checks.
+To also check declared foreign keys against existing storage, use
+
+```python
+report = cdm.validate("observation_period", references=True)
+```
+
+The CLI equivalent is `omop validate --config omop.yaml --table observation_period --references --output json`.
+The report counts missing references by field without returning record values.
+Null references and concept ID 0 are skipped. Targets must already exist in
+storage. Checks use the pinned CDM declarations and do not verify vocabulary
+meaning or clinical quality. Iceberg may scan target tables, which can be slow.
+Use OHDSI tools such as Data Quality Dashboard for broader checks.
